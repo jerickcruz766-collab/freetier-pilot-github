@@ -1,0 +1,7 @@
+{
+  "name": "freetier-pilot",
+  "displayName": "FreeTier Pilot",
+  "version": "0.2.0-alpha.3",
+  "author": "FreeTier Pilot contributors",
+  "description": "Prepara un primer hito web, comprueba una respuesta estáticamente y continúa el trabajo con una cápsula."
+}

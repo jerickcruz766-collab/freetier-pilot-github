@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="manifest.name" content="FreeTier Pilot">
+  <title>FreeTier Pilot</title>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="wordmark">FreeTier <span>Pilot</span></div>
+      <button id="home-button" class="plain" type="button" hidden>Inicio</button>
+    </div>
+    <p id="status" role="status"></p>
+  </header>
+  <main>
+    <section id="home">
+      <h1 tabindex="-1" id="welcome-title">¿Qué quieres hacer?</h1>
+      <p>Prepara una tarea pequeña, revisa la respuesta y lleva contigo el siguiente paso.</p>
+      <div class="choices">
+        <button type="button" data-new="create"><strong>Crear</strong><span>Prepara el primer paso de una tarea.</span></button>
+        <button type="button" data-new="repair"><strong>Reparar</strong><span>Parte de un archivo y un fallo concreto.</span></button>
+        <button type="button" id="continue"><strong>Continuar</strong><span>Abre una cápsula o un proyecto guardado.</span></button>
+        <button type="button" data-new="practice"><strong>Practicar</strong><span>Prueba una respuesta de ejemplo sin chat.</span></button>
+      </div>
+    </section>
+    <section id="resume" hidden>
+      <h1 id="resume-title" tabindex="-1">Continuar</h1>
+      <button id="resume-draft" type="button" hidden>Reanudar borrador de esta sesión</button>
+      <label for="capsule">Importa una cápsula JSON</label>
+      <input type="file" id="capsule" accept=".json,application/json">
+      <h2>Proyectos guardados</h2>
+      <ul id="saved-list"></ul>
+    </section>
+    <section id="work" hidden>
+      <h1 id="task-title" tabindex="-1">Tu tarea</h1>
+      <p id="practice-note" class="notice" hidden>Simulación local con una respuesta de ejemplo.</p>
+      <section class="card" aria-labelledby="setup-title">
+        <h2 id="setup-title">Prepara tu tarea</h2>
+        <div id="recipe-setting"><label for="recipe">Tipo de tarea</label><select id="recipe"></select></div>
+        <label for="goal">Objetivo</label><textarea id="goal" rows="2" maxlength="800"></textarea>
+        <label id="criterion-label" for="criterion">Resultado esperado</label><textarea id="criterion" rows="2" maxlength="800"></textarea>
+        <div id="repair-fields" hidden>
+          <label for="problem">Fallo observado y cómo repetirlo</label><textarea id="problem" rows="2" maxlength="800"></textarea>
+          <label for="baseline">Archivos originales</label><input id="baseline" type="file" multiple accept=".html,.htm,.css,.js,.mjs,.cjs,.zip">
+          <p id="baseline-list" class="muted"></p>
+        </div>
+        <details>
+          <summary>Restricciones y turnos</summary>
+          <label for="constraints">Restricciones</label><textarea id="constraints" rows="2" maxlength="800"></textarea>
+          <label for="budget">Límite personal de turnos (opcional)</label><input type="number" min="1" max="100" id="budget">
+          <p id="turns" class="muted"></p>
+        </details>
+        <button class="primary" id="compile" type="button">Preparar instrucciones</button>
+        <div id="brief-section" hidden>
+          <label for="brief">Instrucciones para tu chat</label><textarea id="brief" rows="7"></textarea>
+          <p id="brief-warning" class="notice" hidden></p>
+          <div class="actions"><button id="copy-brief" type="button">Copiar instrucciones</button><button id="sent" type="button">Registrar envío</button></div>
+          <p class="muted">Pega las instrucciones en tu chat y envíalas tú.</p>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="response-title">
+        <h2 id="response-title">Importa la respuesta</h2>
+        <label for="response">Pega la respuesta de tu chat</label><textarea id="response" rows="5"></textarea>
+        <button class="primary" id="import-text" type="button">Comprobar texto pegado</button>
+        <label for="candidate">O selecciona archivos o un ZIP</label>
+        <input id="candidate" type="file" multiple accept=".html,.htm,.css,.js,.mjs,.cjs,.txt,.zip">
+        <p id="candidate-list" class="muted"></p>
+        <p id="response-draft" class="notice" hidden></p>
+      </section>
+      <section class="card" id="report" aria-labelledby="report-title">
+        <h2 id="report-title" tabindex="-1" aria-describedby="summary verification-next">Informe</h2>
+        <p id="summary" role="status" aria-live="polite"></p>
+        <p id="verification-next"></p>
+        <ul id="checks" class="checks"></ul>
+        <details id="verification-comparison" hidden>
+          <summary>Cambios desde la revisión anterior</summary>
+          <p id="comparison-summary"></p>
+          <ul id="comparison-changes"></ul>
+        </details>
+        <div class="actions">
+          <button id="simulate" type="button" hidden>Probar en simulación</button>
+          <button id="correct-practice" type="button" hidden>Cargar ejemplo corregido</button>
+        </div>
+        <details id="repair-preview" hidden>
+          <summary>Revisar mensaje de reparación</summary>
+          <div id="repair-choice" hidden>
+            <label for="repair-check">Fallo que quieres corregir</label>
+            <select id="repair-check"></select>
+          </div>
+          <label for="repair-message">Mensaje para tu chat</label><textarea id="repair-message" rows="7" readonly></textarea>
+          <div class="actions"><button id="copy-repair" type="button">Copiar reparación</button><button id="sent-repair" type="button">Registrar envío de reparación</button></div>
+        </details>
+      </section>
+      <section class="card" aria-labelledby="continuation-title">
+        <h2 id="continuation-title">Continúa después</h2>
+        <label for="notes">Notas del proyecto</label><textarea id="notes" rows="2" maxlength="4000"></textarea>
+        <div class="actions">
+          <button type="button" id="export">Revisar cápsula</button>
+          <button type="button" id="save">Guardar en este navegador</button>
+          <button type="button" id="discard">Borrar proyecto</button>
+        </div>
+      </section>
+    </section>
+  </main>
+  <dialog id="share-dialog" aria-labelledby="share-title">
+    <h2 id="share-title">Vista previa de la cápsula</h2>
+    <p id="share-warning" class="notice" hidden></p>
+    <label for="share-format">Formato</label>
+    <select id="share-format"><option value="md">Markdown con archivos</option><option value="compact">Resumen sin archivos para otro chat</option><option value="json">JSON para reabrir en Pilot</option></select>
+    <label for="share-preview">Contenido que vas a compartir</label><textarea id="share-preview" rows="10" readonly></textarea>
+    <p id="share-status" role="status"></p>
+    <div class="actions"><button id="share-copy" type="button">Copiar</button><button id="share-download" type="button">Descargar</button><button id="share-close" type="button">Cerrar</button></div>
+  </dialog>
+  <dialog id="copy-dialog" aria-labelledby="copy-title">
+    <h2 id="copy-title">Copia manual</h2>
+    <p>Pulsa Ctrl+C (⌘+C en Mac) y luego Continuar.</p>
+    <label for="copy-preview">Texto seleccionado</label><textarea id="copy-preview" rows="5" readonly autofocus></textarea>
+    <div class="actions"><button id="copy-done" type="button">Continuar</button><button id="copy-cancel" type="button">Cancelar</button></div>
+  </dialog>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>
