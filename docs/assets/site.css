@@ -1,0 +1,125 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #18243a;
+  background: #f4f6fa;
+  font-synthesis: none;
+  --night: #0b1224;
+  --ink: #18243a;
+  --muted: #526078;
+  --mint: #85ecd6;
+  --line: #d7deea;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #7968f4; outline-offset: 5px; }
+h1, h2, h3, p { margin: 0; }
+
+.wrap { width: min(100% - 3rem, 70rem); margin-inline: auto; }
+.top, .hero { background: var(--night); color: #f6f8ff; }
+.top { border-bottom: 1px solid #2d3953; }
+.top-inner, .section-head, .platform-title, .foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.top-inner { min-height: 4.25rem; }
+.brand { font-weight: 750; letter-spacing: -.025em; }
+.top nav, .support-links { display: flex; flex-wrap: wrap; gap: clamp(.75rem, 4vw, 1.75rem); }
+.top a, .button { text-decoration: none; }
+.top nav a:hover { text-decoration: underline; }
+
+.hero { overflow: clip; }
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr .95fr;
+  gap: 2rem;
+  align-items: center;
+  padding-block: clamp(3rem, 7vw, 5rem);
+}
+.eyebrow {
+  color: var(--mint);
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+h1 {
+  max-width: 12ch;
+  margin-block: .85rem 1.15rem;
+  font-size: clamp(2.65rem, 7.2vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -.065em;
+}
+.intro { max-width: 35ch; margin-bottom: 1.75rem; color: #c8d3eb; font-size: 1.13rem; line-height: 1.6; }
+.art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.06;
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+.art img {
+  position: absolute;
+  inset: 50% 0 auto auto;
+  width: 218%;
+  height: auto;
+  transform: translateY(-50%);
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  border: 1px solid transparent;
+  border-radius: .55rem;
+  padding: .65rem .95rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.button:hover { text-decoration: underline; }
+.primary { background: var(--mint); color: var(--night); }
+.download { background: #203457; color: #fff; }
+.outline { border-color: #a5b1c7; color: #203457; }
+
+.installs { padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+h2 { font-size: clamp(1.8rem, 4vw, 2.65rem); line-height: 1.13; letter-spacing: -.04em; }
+.section-head { align-items: end; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.section-head p, .support p { margin-top: .65rem; color: var(--muted); line-height: 1.6; }
+.text-link, .support a, .foot a { text-underline-offset: .23em; font-weight: 650; }
+.platforms { display: grid; grid-template-columns: 1.4fr 1fr; gap: 1rem; align-items: stretch; }
+.platform { display: flex; flex-direction: column; align-items: start; gap: .85rem; padding: 1.5rem; border: 1px solid var(--line); background: #fff; border-radius: .9rem; }
+.platform.chrome { grid-row: span 2; background: #ecf5f6; border-color: #bacfd6; }
+.platform-title { width: 100%; flex-wrap: wrap; }
+.platform h3 { font-size: 1.35rem; letter-spacing: -.025em; }
+.version { border: 1px solid #b3c1d6; border-radius: .4rem; padding: .2rem .45rem; color: #445272; font-size: .875rem; }
+.platform p, .platform li { color: #3d4c66; line-height: 1.62; }
+.platform ol { margin: 0 0 .4rem; padding-left: 1.25rem; }
+.platform li + li { margin-top: .45rem; }
+.platform .button { margin-top: auto; text-align: center; }
+code { overflow-wrap: anywhere; }
+
+.support { border-top: 1px solid var(--line); padding-block: 2.5rem; }
+.support h2 { font-size: 1.65rem; }
+.support p { max-width: 60ch; margin-bottom: 1rem; }
+.foot { padding-block: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); flex-wrap: wrap; }
+
+@media (max-width: 760px) {
+  .hero-inner, .platforms { grid-template-columns: 1fr; }
+  .hero-inner { gap: 1.5rem; }
+  .art { width: min(100%, 23rem); margin-inline: auto; }
+  .platform.chrome { grid-row: auto; }
+}
+
+@media (max-width: 410px) {
+  .wrap { width: calc(100% - 2rem); }
+  .top-inner { flex-wrap: wrap; gap: .45rem; padding-block: .65rem; }
+  .platform { padding: 1.1rem; }
+}
+
+@media (forced-colors: active) {
+  .button { border-color: ButtonText; }
+}

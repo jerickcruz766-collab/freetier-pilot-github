@@ -1,6 +1,10 @@
 # FreeTier Pilot
 
+![Portada de FreeTier Pilot](docs/assets/pilot-banner.jpg)
+
 FreeTier Pilot ayuda a preparar, comprobar y retomar una primera tarea web con ChatGPT o Claude. El panel de Chrome funciona localmente y puedes practicar con ejemplos sin abrir un chat ni configurar claves.
+
+[Descargas y notas de versión](https://github.com/jerickcruz766-collab/freetier-pilot-github/releases)
 
 ## Instala y prueba la alpha
 
